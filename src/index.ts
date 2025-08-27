@@ -47,7 +47,7 @@ async function startTemporalWorker() {
 async function startServer() {
   try {
     // Connect to Redis
-    await redisClient.connect();
+    await redisClient.connect(); 
     console.log('Connected to Redis');
 
     // Start Temporal Worker
