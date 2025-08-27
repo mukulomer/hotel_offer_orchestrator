@@ -1,0 +1,466 @@
+{
+	"info": {
+		"_postman_id": "hotel-offer-orchestrator-collection",
+		"name": "Hotel Offer Orchestrator",
+		"description": "Postman collection for testing the Hotel Offer Orchestrator API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the application is running and healthy"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Delhi",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Get hotels for Delhi with overlapping results from both suppliers"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Mumbai",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=mumbai",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "mumbai",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Get hotels for Mumbai with overlapping results from both suppliers"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Bangalore",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=bangalore",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "bangalore",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Get hotels for Bangalore (only Supplier A has data)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Chennai",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=chennai",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "chennai",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Get hotels for Chennai (only Supplier B has data)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Unknown City",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=unknown",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "unknown",
+							"description": "City with no hotel data"
+						}
+					]
+				},
+				"description": "Test behavior when no hotels are found for a city"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Missing City Parameter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					]
+				},
+				"description": "Test error handling when city parameter is missing"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels with Price Filter - Min Price",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=6000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						},
+						{
+							"key": "minPrice",
+							"value": "6000",
+							"description": "Minimum price filter"
+						}
+					]
+				},
+				"description": "Get hotels for Delhi with minimum price filter"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels with Price Filter - Max Price",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi&maxPrice=7000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						},
+						{
+							"key": "maxPrice",
+							"value": "7000",
+							"description": "Maximum price filter"
+						}
+					]
+				},
+				"description": "Get hotels for Delhi with maximum price filter"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels with Price Filter - Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=5000&maxPrice=7000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						},
+						{
+							"key": "minPrice",
+							"value": "5000",
+							"description": "Minimum price filter"
+						},
+						{
+							"key": "maxPrice",
+							"value": "7000",
+							"description": "Maximum price filter"
+						}
+					]
+				},
+				"description": "Get hotels for Delhi with price range filter"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Invalid Price Filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=abc&maxPrice=7000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						},
+						{
+							"key": "minPrice",
+							"value": "abc",
+							"description": "Invalid minimum price filter"
+						},
+						{
+							"key": "maxPrice",
+							"value": "7000",
+							"description": "Maximum price filter"
+						}
+					]
+				},
+				"description": "Test error handling with invalid price filter"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Hotels - Invalid Price Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=7000&maxPrice=5000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						},
+						{
+							"key": "minPrice",
+							"value": "7000",
+							"description": "Minimum price filter"
+						},
+						{
+							"key": "maxPrice",
+							"value": "5000",
+							"description": "Maximum price filter (less than min)"
+						}
+					]
+				},
+				"description": "Test error handling when minPrice > maxPrice"
+			},
+			"response": []
+		},
+		{
+			"name": "Mock Supplier A - Delhi",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/supplierA/hotels?city=delhi",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"supplierA",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Test mock Supplier A API directly"
+			},
+			"response": []
+		},
+		{
+			"name": "Mock Supplier B - Delhi",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/supplierB/hotels?city=delhi",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"supplierB",
+						"hotels"
+					],
+					"query": [
+						{
+							"key": "city",
+							"value": "delhi",
+							"description": "City to search for hotels"
+						}
+					]
+				},
+				"description": "Test mock Supplier B API directly"
+			},
+			"response": []
+		},
+		{
+			"name": "Mock Supplier A - Missing City",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/supplierA/hotels",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"supplierA",
+						"hotels"
+					]
+				},
+				"description": "Test mock Supplier A API error handling"
+			},
+			"response": []
+		},
+		{
+			"name": "Mock Supplier B - Missing City",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/supplierB/hotels",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"supplierB",
+						"hotels"
+					]
+				},
+				"description": "Test mock Supplier B API error handling"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string",
+			"description": "Base URL for the Hotel Offer Orchestrator API"
+		}
+	]
+}
+
